@@ -11,14 +11,13 @@
     "*://*.twitter.com/*",
     "*://*.twimg.com/*",
     "*://*.x.com/*",
-    "*://*.kwdev-sys.com/*",
-    "*://localhost/*"
+    "*://*.kwdev-sys.com/*"
   ],
   "permissions": ["storage", "webRequest", "declarativeNetRequest"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
-      "matches": ["https://*.twitter.com/*", "https://*.x.com/*", "*://localhost/*"],
+      "matches": ["https://*.twitter.com/*", "https://*.x.com/*"],
       "js": [
         "system_setting_manager.js",
         "load_stopper.js",
@@ -34,7 +33,7 @@
   ],
   "web_accessible_resources": [
     {
-      "matches": ["https://*.twitter.com/*", "https://*.x.com/*", "*://localhost/*"],
+      "matches": ["https://*.twitter.com/*", "https://*.x.com/*"],
       "resources": [
         "extensions/utils_helper.js",
         "extensions/text_review_helper.js",
