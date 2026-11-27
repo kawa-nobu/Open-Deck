@@ -114,7 +114,7 @@
 
         //新クライアントは動画情報などをRelayStoreへ格納しているので、情報をストアから都度取得する
         const relay_environment = get_relay_environment(img);
-        if (relay_environment) {
+        if (is_new_client && relay_environment) {
             const source = relay_environment.getStore().getSource();
             media_details = media_details.map((media) => {
                 const record = source.get(media.__id);
