@@ -12,6 +12,10 @@ class OpdExtTextReview {
             let review_state = false;
             this.opd_use_lang = ui_lang.split("-")[0];
             column_window.document.head.insertAdjacentHTML("beforeend", `<style opd_post_textreview_css>
+                /* 新クライアントのナビゲーションバー非表示 */
+                div:has(> nav[data-bottom-bar]){
+                    display: none;
+                }
                 /* Premium 勧誘要素非表示 */
                 div[aria-live="polite"][role="status"]:has(a[dir="ltr"]){
                     display: none;
