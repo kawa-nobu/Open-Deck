@@ -1,6 +1,6 @@
 {
   "name": "Open-Deck",
-  "version": "1.1.3.9",
+  "version": "1.1.4.0",
   "manifest_version": 2,
   "description": "The OpenSource Deck",
   "default_locale": "ja",
@@ -67,7 +67,7 @@
   ],
   "content_scripts": [
     {
-      "matches": ["https://twitter.com/*", "https://x.com/*"],
+      "matches": ["https://twitter.com/*", "http://localhost:8787/*"],
       "js": [
         "system_setting_manager.js",
         "load_stopper.js",
