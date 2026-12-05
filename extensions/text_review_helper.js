@@ -8,7 +8,7 @@
     //GIF ボタンを消す
     document.querySelector("head").insertAdjacentHTML("beforeend", `<style opd_post_css>div[data-media-upload-dropzone] form button:has(svg[data-icon*="icon-gif"]), main button[data-testid="gifSearchButton"]{display:none;}div[data-testid="twc-cc-mask"]{display:none;}</style>`);
     new MutationObserver(function(){
-        const back_button = document.querySelector('header button:has(svg[data-icon*="icon-close"]), main button[data-testid="app-bar-back"]');
+        const back_button = document.querySelector('div[data-slot*="xds-modal-header"] button:has(svg[data-icon*="icon-close"]), main button[data-testid="app-bar-back"]');
         if(!back_button) return;
         if(location.pathname === "/intent/tweet" || location.pathname === "/compose/post"){
             back_button.style.display = "none";
