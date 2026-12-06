@@ -258,6 +258,12 @@
   "ui_system_settings_help": {
     "message": "Open-Deck System Settings Help"
   },
+  "ui_privacy_title": {
+    "message": "Privacy"
+  },
+  "ui_is_remove_share_tracker_label": {
+    "message": "Remove tracking params on “Copy link” (Applies on next launch)"
+  },
   "ui_custom_css_twitter_title": {
     "message": "Custom CSS (Advanced / Twitter only / Applies on next launch)"
   },

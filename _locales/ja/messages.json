@@ -258,6 +258,12 @@
   "ui_system_settings_help": {
     "message": "Open-Deckシステム設定ヘルプ"
   },
+  "ui_privacy_title": {
+    "message": "プライバシー"
+  },
+  "ui_is_remove_share_tracker_label": {
+    "message": "「リンクをコピー」した際のトラッキングパラメータを削除する(次回起動時有効)"
+  },
   "ui_custom_css_twitter_title": {
     "message": "カスタムCSS(上級者向け / Twitterのみ有効 / 次回起動時有効)"
   },
