@@ -25,7 +25,7 @@ class OpdExtMediaViewer {
                 if (["animated_gif","video"].includes(info.type)) {
                     return `
                     <video data-media
-                        style="width:auto;height:auto;max-width:calc(100% - 160px);max-height:100%;object-fit:contain;"
+                        style="width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;"
                         src="${getVideoUrl(info)}"
                         controls
                         autoplay
@@ -36,7 +36,7 @@ class OpdExtMediaViewer {
                 if (info.type === "photo") {
                     return `
                         <img data-media
-                            style="width:auto;height:auto;max-width:calc(100% - 160px);max-height:100%;object-fit:contain;"
+                            style="width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;"
                             src="${info.media_url_https + "?name=orig"}"
                         />`;
                 }
@@ -170,10 +170,12 @@ class OpdExtMediaViewer {
                     <button type="button" data-close><span class="media_viewer_icon_close opd_media_viewer_func_btn_icon_color"></span></button>
                 </div>
 
-                <div style="display:flex;flex-direction:row;flex:1;min-height:0;overflow:hidden;align-items:center;width:fit-content;">
+                <div style="display:flex;flex-direction:row;flex:1;min-height:0;width:100%;align-items:center;gap:16px;">
                     <button type="button" class="opd_media_viewer_func_btn media_switch_btn" data-media-forward><span class="media_viewer_icon_forward opd_media_viewer_func_btn_icon_color"></span></button>
-                    <div class="opd_media_viewer_loading" data-loading></div>
-                    ${mediaHTMLAt(current_media_idx)}
+                    <div style="position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;">
+                        <div class="opd_media_viewer_loading" data-loading style="position:absolute;"></div>
+                        ${mediaHTMLAt(current_media_idx)}
+                    </div>
                     <button type="button" class="opd_media_viewer_func_btn media_switch_btn" data-media-next><span class="media_viewer_icon_next opd_media_viewer_func_btn_icon_color"></span></button>
                 </div>
 
