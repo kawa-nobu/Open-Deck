@@ -156,6 +156,10 @@ function sanitizeCss(inputCss) {
 document.addEventListener("DOMContentLoaded", async () => {
   applyI18n();
 
+  const setRemoveShareTrackerCheckBox = document.getElementById(
+    "is_remove_share_tracker",
+  );
+
   const customCssTwitterTextarea = document.getElementById(
     "opd_custom_css_twitter",
   );
@@ -163,9 +167,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     "opd_custom_css_twitter_apply",
   );
 
-  //保存済みの入力したままのCSSを入力欄に表示する
+  //設定を読み出す
   const currentSettings = await OpdSystemSettingsManager.load();
+  //リンクコピー時のトラッカー削除設定を表示
+  setRemoveShareTrackerCheckBox.checked = currentSettings.is_remove_share_tracker;
+
+  //保存済みの入力したままのCSSを入力欄に表示する
   customCssTwitterTextarea.value = currentSettings.user_custom_css_twitter;
+
+  //リンクコピー時のトラッカー削除設定
+  setRemoveShareTrackerCheckBox.addEventListener("change", async (event) => {
+    await OpdSystemSettingsManager.set("is_remove_share_tracker", event.target.checked);
+  })
 
   //設定ボタンで入力したままのCSSとサニタイズ後のCSSを両方保存する
   customCssTwitterApplyButton.addEventListener("click", async () => {

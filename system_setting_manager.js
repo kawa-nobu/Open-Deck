@@ -7,6 +7,7 @@ class OpdSystemSettingsManager {
   static DEFAULT_SETTINGS = {
     user_custom_css_twitter: "",
     user_custom_css_twitter_sanitized: "",
+    is_remove_share_tracker: false,
   };
   
   //Firefoxではchrome名前空間がPromiseを返さない場合があるため、browser名前空間を優先させる

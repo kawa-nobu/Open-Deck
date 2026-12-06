@@ -1765,7 +1765,7 @@ async function run(settings){
         const ext_load = () => {
             //TODO:今後を見据えてカラム拡張を容易に組み込めるようにする
             const opd_utils = new OpdUtils();
-            opd_utils.Init(column_frame);
+            opd_utils.Init(column_frame, opd_system_settings);
 
             if(column_type === "post"){
                 const ext_text_review = new OpdExtTextReview();
