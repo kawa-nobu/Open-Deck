@@ -14,6 +14,9 @@ class OpdExtMediaViewer {
             //キーボード操作系
             const key_abort_controller = new AbortController();
             const key_map = { ArrowLeft: "forward", ArrowRight: "next" };
+            //マウスホイール操作系
+            let last_wheel_time = 0;
+            let wheel_ready = true;
 
             const mediaHTMLAt = (idx) => {
                 const info = media_info[idx];
@@ -139,6 +142,21 @@ class OpdExtMediaViewer {
                 event.stopPropagation();
                 navigate(direction);
             }, {capture: true, signal: key_abort_controller.signal});
+
+            //スクロールホイールやトラックパッド操作処理
+            media_viewer_dialog.addEventListener("wheel", (event) => {
+                event.preventDefault();
+                //マウスホイールとトラックパッドの横スワイプの値が大きい方を使う
+                const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+                const abs = Math.abs(delta);
+                if (event.timeStamp - last_wheel_time >= 200 || abs <= 2) wheel_ready = true;
+                last_wheel_time = event.timeStamp;
+            
+                //トラックパッドなど指が触れた程度の小さな動きで送らないように調整する
+                if (!wheel_ready || abs < 25) return;
+                wheel_ready = false;
+                navigate(delta > 0 ? "next" : "forward");
+            }, {passive: false, signal: key_abort_controller.signal});
 
 
             Object.assign(media_viewer_dialog, {
