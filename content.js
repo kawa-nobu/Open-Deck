@@ -7,8 +7,6 @@ if(is_prototype){
 }else{
     console.log("%cOpen-Deck", "background:#a1f4ff;padding:5px;border-radius:5px", `Version:${manifest.version}`);
 }
-//新クライアント判定フラグ
-const is_new_client = Object.keys(document.querySelector('html').dataset).some(key=>['appEnv', 'appVersion'].includes(key));
 //
 const url_path = new URL(location.href);
 let is_added_system_color_mode = false;
@@ -53,25 +51,24 @@ const ui_icon_define = {
 }
 
 //ツイート表示モードのセレクタ集
+const new_client_tweet_visible_ctrl_selectors = {
+    //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
+    text_only: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"])){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"]){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    media_only: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)), li:has([data-slot="embedded-tweet-frame"]){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
+    text_only_quote: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    media_only_quote: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+}
+
 let tweet_visible_ctrl_selectors = {
     //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
-    text_only: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"], div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
-    media_only: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])), div[data-testid="cellInnerDiv"]:has(div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
+    text_only: `${new_client_tweet_visible_ctrl_selectors.text_only}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"], div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
+    media_only: `${new_client_tweet_visible_ctrl_selectors.media_only}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])), div[data-testid="cellInnerDiv"]:has(div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
     //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
-    text_only_quote: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"]){visibility: hidden; height: 0;}',
-    media_only_quote: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])){visibility: hidden; height: 0;}',
+    text_only_quote: `${new_client_tweet_visible_ctrl_selectors.text_only_quote}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"]){visibility: hidden; height: 0;}',
+    media_only_quote: `${new_client_tweet_visible_ctrl_selectors.media_only_quote}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])){visibility: hidden; height: 0;}',
 }
-//新クライアントでは新しいセレクタに置き換える
-if(is_new_client){
-    tweet_visible_ctrl_selectors = {
-        //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
-        text_only: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"])){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"]){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        media_only: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)), li:has([data-slot="embedded-tweet-frame"]){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
-        text_only_quote: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        media_only_quote: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-    }
-}
+
 //トップ非表示時の新クライアント向け矢印ボタンCSS
 //矢印ボタンの表示位置調整機能実装に向けて用意している
 const hide_top_arrow_css = `
@@ -87,7 +84,9 @@ border: 1px solid #7f7f7f80;
 
 //トップ非表示時のヘッダー非表示CSS
 //ユーザーページなどでヘッダーが残る問題に対処する
-const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div{display:none;}`;
+const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div, main > div:has(> div [href$="/photo"]) > :not(:first-child, :has(> section)){display:none;} main > div > :first-child:has([data-icon="icon-arrow-left"]){height:1px;}`;
+//旧クライアントで自分の作成した、画像未設定リストのヘッダーを非表示にする
+const hide_old_top_mine_list_header_css = `[data-testid="primaryColumn"] > div > div:nth-child(3) > div:first-child > div:not([role], :only-child, [role] + div){display:none;}`;
 
 //UNIX時間分秒変換
 function unix_time_mmss(input){
@@ -1115,25 +1114,6 @@ async function run(settings){
                         this.contentWindow.document.querySelector("head").insertAdjacentHTML("beforeend", `<style opd_banner_css>header[role="banner"]{content-visibility:hidden; }</style>`);
                     }*/
                     /* TODO: querySelectorを毎回するのは非効率なので、後日まとめる */
-                    //新クライアント向けCSS追加
-                    if(is_new_client){
-                        this.contentWindow.document.querySelector("head").insertAdjacentHTML("beforeend", `<style opd_new_client_css>
-                            /* ナビゲーションバーを従来の様に横配置にする */
-                            div:has(> [data-bottom-bar]) {
-                              position: fixed; inset: 0 auto 0 4px; z-index: 100;
-                              display: flex; flex-direction: column; align-items: center; gap: 12px;
-                              width: auto; max-width: none; height: fit-content; margin: auto 0;
-                              & > [data-bottom-bar] {
-                                flex-direction: column; width: 56px !important; height: auto !important;
-                                & > :is(span, [inert]) { display: none }
-                                & > div { flex: none; aspect-ratio: 1 }
-                                & [aria-current] { background: #7f7f7f2e }
-                              }
-                              & > [data-compose-fab] { margin: 0 }
-                            }
-                            :root { --x-bottom-bar-clearance: 0px !important }
-                        </style>`);
-                    }
                     //ユーザー設定CSS挿入(サニタイズ済みのカスタムCSSを挿入)
                     applyCustomCss(this, opd_system_settings.user_custom_css_twitter_sanitized);
                     //共通CSS挿入(スクロールバー細くする)
@@ -1155,11 +1135,11 @@ async function run(settings){
                     }
                     if(opd_column_top_visible_checkbox?.checked != true){
                         if(this.closest("div[opd_column_type]").getAttribute("opd_column_type") == "explore"){
-                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                         }else if(this.closest("div[opd_column_type]").getAttribute("opd_column_type") == "home"){
-                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;} div[role="progressbar"] + div{display:none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;} [data-testid="primaryColumn"] div[role="progressbar"] + div{display:none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                         }else{
-                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                            this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                         }
                     }else{
                         this.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = ``;
@@ -1400,11 +1380,11 @@ async function run(settings){
                             }
                             if(this.checked != true){
                                 if(this.closest("div[opd_column_type]").getAttribute("opd_column_type") == "explore"){
-                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                                 }else if(this.closest("div[opd_column_type]").getAttribute("opd_column_type") == "home"){
-                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;} div[role="progressbar"] + div{display:none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;} [data-testid="primaryColumn"] div[role="progressbar"] + div{display:none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                                 }else{
-                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"])){display:none;}`;
+                                    topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = `${hide_old_top_mine_list_header_css}${hide_top_profile_header_css}${hide_top_arrow_css}[class*="page-header-inset-top"], [class*="page-header-inset-top"] + .border-b:has(a[href^="/i/lists"]), div[data-testid="primaryColumn"]>[tabindex="0"][aria-label]>div:nth-child(1){visibility: hidden; height: 0;top: calc(100vh - 60px) !important;position: sticky !important;backdrop-filter: blur(0px) !important;}[data-testid="app-bar-back"]{visibility: visible; filter: none;}div[data-testid="cellInnerDiv"]:has(button[aria-describedby], div[data-testid="UserAvatar-Container-unknown"]):not(:has(article[tabindex="-1"], [data-testid="listCell"])){display:none;}`;
                                 }
                             }else{
                                 topvisible_mode_target_object.contentWindow.document.querySelector('head style[opd_top_visible_css]').textContent = ``;
