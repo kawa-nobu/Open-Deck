@@ -53,25 +53,24 @@ const ui_icon_define = {
 }
 
 //ツイート表示モードのセレクタ集
+const new_client_tweet_visible_ctrl_selectors = {
+    //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
+    text_only: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"])){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"]){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    media_only: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)), li:has([data-slot="embedded-tweet-frame"]){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
+    text_only_quote: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+    media_only_quote: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
+}
+
 let tweet_visible_ctrl_selectors = {
     //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
-    text_only: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"], div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
-    media_only: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])), div[data-testid="cellInnerDiv"]:has(div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
+    text_only: `${new_client_tweet_visible_ctrl_selectors.text_only}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"], div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
+    media_only: `${new_client_tweet_visible_ctrl_selectors.media_only}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])), div[data-testid="cellInnerDiv"]:has(div[role="link"][tabindex="0"] [data-testid="Tweet-User-Avatar"]){visibility: hidden; height: 0;}',
     //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
-    text_only_quote: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"]){visibility: hidden; height: 0;}',
-    media_only_quote: 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])){visibility: hidden; height: 0;}',
+    text_only_quote: `${new_client_tweet_visible_ctrl_selectors.text_only_quote}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"]){visibility: hidden; height: 0;}',
+    media_only_quote: `${new_client_tweet_visible_ctrl_selectors.media_only_quote}` + 'div[data-testid="cellInnerDiv"]:has([data-testid="tweet"]):not(:has([data-testid="tweetPhoto"], [data-testid="videoPlayer"], [data-testid="videoComponent"])){visibility: hidden; height: 0;}',
 }
-//新クライアントでは新しいセレクタに置き換える
-if(is_new_client){
-    tweet_visible_ctrl_selectors = {
-        //引用を除く(従来の仕様に従い、引用ポストは中身に関係なく非表示にする)
-        text_only: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"])){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video, [data-slot="embedded-tweet-frame"]){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        media_only: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)), li:has([data-slot="embedded-tweet-frame"]){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        //引用を含む(本人・引用元のどちらかにメディアがあれば「メディアあり」として判定する)
-        text_only_quote: 'li:has(> [data-href] :is(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:has(a[data-engagement-action="media"], video){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-        media_only_quote: 'li:has([data-href]):not(:has(a[data-engagement-action="media"], video)){visibility: hidden; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden;} li > div > [data-href]:not(:has(a[data-engagement-action="media"], video)){display: none;} li > div:has(> [data-href]){min-height: 1px;}',
-    }
-}
+
 //トップ非表示時の新クライアント向け矢印ボタンCSS
 //矢印ボタンの表示位置調整機能実装に向けて用意している
 const hide_top_arrow_css = `
