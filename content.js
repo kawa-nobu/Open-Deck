@@ -85,8 +85,8 @@ border: 1px solid #7f7f7f80;
 //トップ非表示時のヘッダー非表示CSS
 //ユーザーページなどでヘッダーが残る問題に対処する
 const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div{display:none;}`;
-//旧クライアントで自分の作成した、画像未設定リストのヘッダーを非表示にする(タイムラインの投稿作成部分が消える副作用がある)
-const hide_old_top_mine_list_header_css = `[data-testid="primaryColumn"] > div[tabindex="0"] > div:nth-child(3) > div:first-child:not([data-testid]){display:none;}`;
+//旧クライアントで自分の作成した、画像未設定リストのヘッダーを非表示にする
+const hide_old_top_mine_list_header_css = `[data-testid="primaryColumn"] > div > div:nth-child(3) > div:first-child > div:not([role], :only-child, [role] + div){display:none;}`;
 
 //UNIX時間分秒変換
 function unix_time_mmss(input){
