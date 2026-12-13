@@ -81,4 +81,24 @@
     if (isNewClient) isolateHistory();
 
     sendTextFocusState();
+
+    //新クライアント向けCSS追加
+    if (isNewClient) {
+        document.querySelector("head").insertAdjacentHTML("beforeend", `<style opd_new_client_css>
+            /* ナビゲーションバーを従来の様に横配置にする */
+            div:has(> [data-bottom-bar]) {
+              position: fixed; inset: 0 auto 0 4px; z-index: 100;
+              display: flex; flex-direction: column; align-items: center; gap: 12px;
+              width: auto; max-width: none; height: fit-content; margin: auto 0;
+              & > [data-bottom-bar] {
+                flex-direction: column; width: 56px !important; height: auto !important;
+                & > :is(span, [inert]) { display: none }
+                & > div { flex: none; aspect-ratio: 1 }
+                & [aria-current] { background: #7f7f7f2e }
+              }
+              & > [data-compose-fab] { margin: 0 }
+            }
+            :root { --x-bottom-bar-clearance: 0px !important }
+        </style>`);
+    }
 })();
