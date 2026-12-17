@@ -26,6 +26,9 @@
         const backHistory = [];
         const forwardHistory = [];
 
+        //隔離したhistoryをisolatedとして読み取れるようにする
+        history.isolated = { backHistory, forwardHistory };
+
         //現在の位置をsaveToへ保持して、takeFromの最後の位置へ移動する
         const moveHistory = (saveTo, takeFrom) => {
             const target = takeFrom.pop();
@@ -77,8 +80,69 @@
         }, true);
     }
 
+    //戻る・進むなどのUIを追加する
+    function appendNavigationUi() {
+        //新クライアントのハイドレーションなどで判定領域が消された場合に付け直す
+        customElements.define('opd-nav-edge', class extends HTMLElement {
+            disconnectedCallback() {
+                setTimeout(() => document.body.append(this), 0);
+            }
+        });
+        //ボタンに使用するCSSを追加
+        document.querySelector("head").insertAdjacentHTML("afterbegin", `
+            <style>
+                opd-nav-edge { position: fixed; top: 0; bottom: 0; width: 14px; z-index: 40; }
+                opd-nav-edge > button { position: absolute; display: flex; align-items: center; justify-content: center; width: 32px; height: 48px; padding: 0; border: 0; border-radius: 0 12px 12px 0; background: var(--tab-color); color: var(--tab-text); cursor: pointer; filter: drop-shadow(0 0 2px #0005); visibility: hidden; opacity: 0; transition: opacity .15s .3s, visibility .15s .3s; }
+                opd-nav-edge > button::before, opd-nav-edge > button::after { content: ''; position: absolute; left: 0; width: 12px; height: 12px; }
+                opd-nav-edge > button::before { top: -12px; background: radial-gradient(circle at 100% 0, transparent 12px, var(--tab-color) 12.5px); }
+                opd-nav-edge > button::after { bottom: -12px; background: radial-gradient(circle at 100% 100%, transparent 12px, var(--tab-color) 12.5px); }
+                opd-nav-edge > button:hover { filter: drop-shadow(0 0 2px #0005) brightness(1.2); }
+                opd-nav-edge:hover > button { visibility: visible; opacity: 1; transition: opacity .08s; }
+                opd-nav-edge > button > span { width: 9px; height: 9px; border: solid currentColor; border-width: 0 0 2px 2px; border-radius: 1px; transform: translateX(2px) rotate(45deg); }
+            </style>
+        `);
+        //ボタンを追加
+        document.body.insertAdjacentHTML('beforeend', `
+            <opd-nav-edge style="left: 0"><button aria-label="戻る" data-method="back" style="left: 0"><span></span></button></opd-nav-edge>
+            <opd-nav-edge style="right: 0"><button aria-label="進む" data-method="forward" style="right: 0; transform: scaleX(-1)"><span></span></button></opd-nav-edge>
+        `);
+
+        //ボタンの動作を追加
+        const [back_edge, forward_edge] = document.querySelectorAll('opd-nav-edge');
+        [back_edge, forward_edge].forEach((edge) => {
+            const button = edge.firstChild;
+            button.addEventListener('click', () => history[button.dataset.method]());
+
+            //表示判定用の領域に入った際に表示カラーとボタンを置く高さを決める
+            edge.addEventListener('pointerenter', (event) => {
+                const text = getComputedStyle(document.body).color;
+                const background = [document.body, document.documentElement].map((element) => getComputedStyle(element).backgroundColor).find((color) => color !== 'rgba(0, 0, 0, 0)');
+                edge.style.setProperty('--tab-text', text);
+                edge.style.setProperty('--tab-color', `color-mix(in srgb, ${text} 12%, ${background})`);
+                button.style.top = `${Math.min(Math.max(event.clientY - 24, 20), innerHeight - 68)}px`;
+            });
+        });
+
+        //履歴変更が発生した際に行けない方向の領域を消す
+        const update = () => {
+            const isolated = history.isolated;
+            if (isolated) {
+                back_edge.hidden = isolated.backHistory.length === 0;
+                forward_edge.hidden = isolated.forwardHistory.length === 0;
+            } else {
+                back_edge.hidden = !navigation.canGoBack;
+                forward_edge.hidden = !navigation.canGoForward;
+            }
+        };
+        navigation.addEventListener('currententrychange', update);
+        update();
+    }
+
     //新クライアントでは、戻る操作時に他のカラムの画面も戻ってしまうことがあるので履歴周りのAPIを独立させる
     if (isNewClient) isolateHistory();
+
+    //ナビゲーションボタンを追加する
+    appendNavigationUi();
 
     sendTextFocusState();
 
