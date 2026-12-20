@@ -18,7 +18,7 @@
         <style>
             @media (max-width: 511.98px) {
                 :root { --opd-sidebar-zoom: 0.90; --opd-sidebar-width: calc(72px * var(--opd-sidebar-zoom) + 1px); --opd-sidebar-on: 1; }
-                :where(div.hidden:has(nav a[href="/i/history"])) { display: block !important; position: fixed; inset: 0 auto 0 0; z-index: 39; overflow-y: auto; background: Canvas; border-inline-end: 1px solid rgba(127, 127, 127, .3); zoom: var(--opd-sidebar-zoom); --x-page-height: calc(100dvh / var(--opd-sidebar-zoom)); }
+                :where(div.hidden:has(nav a[href="/i/history"])) { display: block !important; position: fixed; inset: 0 auto 0 0; z-index: 39; overflow-y: auto; background: var(--x-bg-primary, Canvas); border-inline-end: 1px solid rgba(127, 127, 127, .3); zoom: var(--opd-sidebar-zoom); --x-page-height: calc(100dvh / var(--opd-sidebar-zoom)); }
                 div:has(> [data-bottom-bar]) { display: none !important; }
                 body { padding-inline-start: calc((var(--opd-sidebar-width) + 8px) * var(--opd-sidebar-on)); }
                 div:has(> [data-slot="xds-combobox-list"]) { left: calc(var(--opd-sidebar-width) * var(--opd-sidebar-on)); }
