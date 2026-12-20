@@ -84,7 +84,7 @@ border: 1px solid #7f7f7f80;
 
 //トップ非表示時のヘッダー非表示CSS
 //ユーザーページなどでヘッダーが残る問題に対処する
-const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div, div:has(> a[href$="/header_photo"]) > :not(:has(> section)), main section div:has(> ul) > :not(ul){display:none;} main > div > :first-child:has([data-icon="icon-chevron-left-md"]){height:1px;overflow:hidden;}`;
+const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div, div:has(> a[href$="/header_photo"]) > :not(:has(> section)), main section div:has(> ul) > :not(ul), main section div:has(> div > div > a[href^="/i/lists/"]:is([href*="/members"], [href$="/subscribers"])){display:none;} main > div > :first-child:has([data-icon="icon-chevron-left-md"]){height:1px;overflow:hidden;}`;
 //旧クライアントで自分の作成した、画像未設定リストのヘッダーを非表示にする
 const hide_old_top_mine_list_header_css = `[data-testid="primaryColumn"] > div > div:nth-child(3) > div:first-child > div:not([role], :only-child, [role] + div){display:none;}`;
 //新クライアントで旧クライアントデザインを戻した際のバナー非表示
