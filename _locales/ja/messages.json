@@ -252,7 +252,7 @@
     "message": "検索:"
   },
 
-    "ui_system_settings_title": {
+  "ui_system_settings_title": {
     "message": "Open-Deckシステム設定"
   },
   "ui_system_settings_help": {
@@ -301,5 +301,14 @@
         "content": "$1"
       }
     }
+  },
+  "ui_new_client_title": {
+    "message": "Twitter新クライアント対応"
+  },
+  "ui_new_client_disable_mobile_ui": {
+    "message": "モバイルUIを無効化して、以前のような使い勝手にする(次回起動時)"
+  },
+  "ui_new_client_visible_tl_post_panel": {
+    "message": "タイムラインで投稿欄を表示する(次回起動時)"
   }
 }

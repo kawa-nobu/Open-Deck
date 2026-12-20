@@ -8,6 +8,8 @@ class OpdSystemSettingsManager {
     user_custom_css_twitter: "",
     user_custom_css_twitter_sanitized: "",
     is_remove_share_tracker: false,
+    new_client_disable_mobile_ui: true,
+    new_client_visible_tl_post_panel: false,
   };
   
   //Firefoxではchrome名前空間がPromiseを返さない場合があるため、browser名前空間を優先させる

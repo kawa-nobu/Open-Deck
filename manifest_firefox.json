@@ -1,6 +1,6 @@
 {
   "name": "Open-Deck",
-  "version": "1.1.4.1",
+  "version": "1.1.4.2",
   "manifest_version": 2,
   "description": "The OpenSource Deck",
   "default_locale": "ja",
@@ -24,6 +24,8 @@
     "extensions/media_viewer_block_helper.js",
     "extensions/media_viewer/media_viewer.js",
     "extensions/utils/remove_share_tracker.js",
+    "extensions/utils/repair_new_client_ui.js",
+    "extensions/utils/visible_new_client_tl_post_panel.js",
     "system_settings/system_settings.html",
     "system_settings/system_settings.js",
     "icon.png",

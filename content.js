@@ -87,6 +87,8 @@ border: 1px solid #7f7f7f80;
 const hide_top_profile_header_css = `div:has(> section):has(> div [role="tablist"]) > :not(section), div:has(> section[role="region"]):has([data-testid="UserName"]) > div, main > div:has(> div [href$="/photo"]) > :not(:first-child, :has(> section)), main section div:has(> ul) > :not(ul){display:none;} main > div > :first-child:has([data-icon="icon-arrow-left"]){height:1px;}`;;
 //旧クライアントで自分の作成した、画像未設定リストのヘッダーを非表示にする
 const hide_old_top_mine_list_header_css = `[data-testid="primaryColumn"] > div > div:nth-child(3) > div:first-child > div:not([role], :only-child, [role] + div){display:none;}`;
+//新クライアントで旧クライアントデザインを戻した際のバナー非表示
+const hide_new_client_repair_banner_css = `[data-app-frame-nav] { display: none !important; } :root { --opd-sidebar-on: 0 !important; }`;
 
 //UNIX時間分秒変換
 function unix_time_mmss(input){
@@ -1124,7 +1126,7 @@ async function run(settings){
                     }
                     if(opd_column_banner_checkbox?.checked != true){
                         //console.log(this)
-                        this.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = `div:has(> [data-bottom-bar]), header[role="banner"]{display:none !important;}`;
+                        this.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = `div:has(> [data-bottom-bar]), header[role="banner"]{display:none !important;} ${hide_new_client_repair_banner_css}`;
                     }else{
                         //console.log("else")
                         this.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = ``;
@@ -1365,7 +1367,7 @@ async function run(settings){
                                 banner_mode_target_object.contentWindow.document.querySelector("head").insertAdjacentHTML("beforeend", `<style opd_banner_css></style>`);
                             }
                             if(this.checked != true){
-                                banner_mode_target_object.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = `div:has(> [data-bottom-bar]), header[role="banner"]{display:none !important;}`;
+                                banner_mode_target_object.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = `div:has(> [data-bottom-bar]), header[role="banner"]{display:none !important;} ${hide_new_client_repair_banner_css}`;
                             }else{
                                 banner_mode_target_object.contentWindow.document.querySelector('head style[opd_banner_css]').textContent = ``;
                             }
