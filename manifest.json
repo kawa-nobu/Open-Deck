@@ -43,6 +43,7 @@
         "extensions/utils/remove_share_tracker.js",
         "extensions/utils/repair_new_client_ui.js",
         "extensions/utils/visible_new_client_tl_post_panel.js",
+        "extensions/utils/old_tl_visible_post_panel.js",
         "system_settings/system_settings.html",
         "system_settings/system_settings.js",
         "icon.png",

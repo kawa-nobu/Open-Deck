@@ -310,5 +310,8 @@
   },
   "ui_new_client_visible_tl_post_panel": {
     "message": "Show the post box in timelines (Applies on next launch)"
+  },
+  "ui_opd_old_client_tl_visible_post_panel_label": {
+    "message": "Show tweet form when timeline column top is hidden (Applies on next launch / legacy client only)"
   }
 }

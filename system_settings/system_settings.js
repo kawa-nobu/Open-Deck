@@ -174,6 +174,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     "is_remove_share_tracker",
   );
 
+  const oldClientVisibleTlPostPanelCheckBox = document.getElementById(
+    "opd_old_client_tl_visible_post_panel",
+  );
+
   const newClientDisableMobileUiCheckBox = document.getElementById(
     "opd_new_client_disable_mobile_ui",
   );
@@ -193,6 +197,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   //リンクコピー時のトラッカー削除設定を表示
   setRemoveShareTrackerCheckBox.checked = currentSettings.is_remove_share_tracker;
 
+  //旧クライアント&タイムラインカラムのツイートフォーム設定を表示
+  oldClientVisibleTlPostPanelCheckBox.checked =
+    currentSettings.old_client_tl_visible_post_panel;
+
   //新クライアント対応の設定を表示
   newClientDisableMobileUiCheckBox.checked = currentSettings.new_client_disable_mobile_ui;
   newClientVisibleTlPostPanelCheckBox.checked = currentSettings.new_client_visible_tl_post_panel;
@@ -209,7 +217,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   //リンクコピー時のトラッカー削除設定
   setRemoveShareTrackerCheckBox.addEventListener("change", async (event) => {
     await OpdSystemSettingsManager.set("is_remove_share_tracker", event.target.checked);
-  })
+  });
+
+  //旧クライアント&タイムラインカラムでツイートフォームを表示する
+  oldClientVisibleTlPostPanelCheckBox.addEventListener("change", async (event) => {
+    await OpdSystemSettingsManager.set(
+      "old_client_tl_visible_post_panel",
+      event.target.checked,
+    );
+  });
 
   //新クライアント対応でモバイルUI無効化する
   newClientDisableMobileUiCheckBox.addEventListener("change", async (event) => {

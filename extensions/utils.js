@@ -27,6 +27,12 @@ class OpdUtils {
                 target_script.src = chrome.runtime.getURL("extensions/utils/visible_new_client_tl_post_panel.js");
                 column_window.document.head.appendChild(target_script);
             }
+            //旧クライアントでタイムラインカラムにツイートフォームを表示する
+            if (opd_settings.old_client_tl_visible_post_panel) {
+                const target_script = column_window.document.createElement('script');
+                target_script.src = chrome.runtime.getURL("extensions/utils/old_tl_visible_post_panel.js");
+                column_window.document.head.appendChild(target_script);
+            }
         }
     }
 }

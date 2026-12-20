@@ -310,5 +310,8 @@
   },
   "ui_new_client_visible_tl_post_panel": {
     "message": "タイムラインで投稿欄を表示する(次回起動時)"
+  },
+  "ui_opd_old_client_tl_visible_post_panel_label": {
+    "message": "タイムラインカラムのトップ非表示時にツイートフォームを表示(次回起動時 / 旧クライアントのみ)"
   }
 }
