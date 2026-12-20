@@ -301,5 +301,17 @@
         "content": "$1"
       }
     }
+  },
+  "ui_new_client_title": {
+    "message": "Twitter New Client Support"
+  },
+  "ui_new_client_disable_mobile_ui": {
+    "message": "Disable the mobile UI to restore the previous experience (Applies on next launch)"
+  },
+  "ui_new_client_visible_tl_post_panel": {
+    "message": "Show the post box in timelines (Applies on next launch)"
+  },
+  "ui_opd_old_client_tl_visible_post_panel_label": {
+    "message": "Show tweet form when timeline column top is hidden (Applies on next launch / legacy client only)"
   }
 }

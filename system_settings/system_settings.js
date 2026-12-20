@@ -151,6 +151,20 @@ function sanitizeCss(inputCss) {
   };
 }
 
+/* 新クライアント対応の処理 */
+
+//「モバイルUI無効化」が無効なら、投稿欄表示を無効化してチェックを外す
+function syncNewClientOption(disableMobileUiCheckBox, visibleTlPostPanelCheckBox) {
+  visibleTlPostPanelCheckBox.disabled = !disableMobileUiCheckBox.checked;
+
+  if (!disableMobileUiCheckBox.checked && visibleTlPostPanelCheckBox.checked) {
+    visibleTlPostPanelCheckBox.checked = false;
+    return true;
+  }
+
+  return false;
+}
+
 /* システム設定画面の処理 */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -158,6 +172,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const setRemoveShareTrackerCheckBox = document.getElementById(
     "is_remove_share_tracker",
+  );
+
+  const oldClientVisibleTlPostPanelCheckBox = document.getElementById(
+    "opd_old_client_tl_visible_post_panel",
+  );
+
+  const newClientDisableMobileUiCheckBox = document.getElementById(
+    "opd_new_client_disable_mobile_ui",
+  );
+  const newClientVisibleTlPostPanelCheckBox = document.getElementById(
+    "opd_new_client_visible_tl_post_panel",
   );
 
   const customCssTwitterTextarea = document.getElementById(
@@ -172,13 +197,61 @@ document.addEventListener("DOMContentLoaded", async () => {
   //リンクコピー時のトラッカー削除設定を表示
   setRemoveShareTrackerCheckBox.checked = currentSettings.is_remove_share_tracker;
 
+  //旧クライアント&タイムラインカラムのツイートフォーム設定を表示
+  oldClientVisibleTlPostPanelCheckBox.checked =
+    currentSettings.old_client_tl_visible_post_panel;
+
+  //新クライアント対応の設定を表示
+  newClientDisableMobileUiCheckBox.checked = currentSettings.new_client_disable_mobile_ui;
+  newClientVisibleTlPostPanelCheckBox.checked = currentSettings.new_client_visible_tl_post_panel;
+
+  //モバイルUI無効化の状態に合わせて投稿欄表示の状態を揃える
+  syncNewClientOption(
+    newClientDisableMobileUiCheckBox,
+    newClientVisibleTlPostPanelCheckBox,
+  );
+
   //保存済みの入力したままのCSSを入力欄に表示する
   customCssTwitterTextarea.value = currentSettings.user_custom_css_twitter;
 
   //リンクコピー時のトラッカー削除設定
   setRemoveShareTrackerCheckBox.addEventListener("change", async (event) => {
     await OpdSystemSettingsManager.set("is_remove_share_tracker", event.target.checked);
-  })
+  });
+
+  //旧クライアント&タイムラインカラムでツイートフォームを表示する
+  oldClientVisibleTlPostPanelCheckBox.addEventListener("change", async (event) => {
+    await OpdSystemSettingsManager.set(
+      "old_client_tl_visible_post_panel",
+      event.target.checked,
+    );
+  });
+
+  //新クライアント対応でモバイルUI無効化する
+  newClientDisableMobileUiCheckBox.addEventListener("change", async (event) => {
+    await OpdSystemSettingsManager.set(
+      "new_client_disable_mobile_ui",
+      event.target.checked,
+    );
+
+    //投稿欄表示のチェックを外した場合はその設定も保存する
+    const isPostPanelUnchecked = syncNewClientOption(
+      newClientDisableMobileUiCheckBox,
+      newClientVisibleTlPostPanelCheckBox,
+    );
+
+    if (isPostPanelUnchecked) {
+      await OpdSystemSettingsManager.set("new_client_visible_tl_post_panel", false);
+    }
+  });
+
+  //新クライアント対応でタイムラインで投稿欄を表示する
+  newClientVisibleTlPostPanelCheckBox.addEventListener("change", async (event) => {
+    await OpdSystemSettingsManager.set(
+      "new_client_visible_tl_post_panel",
+      event.target.checked,
+    );
+  });
 
   //設定ボタンで入力したままのCSSとサニタイズ後のCSSを両方保存する
   customCssTwitterApplyButton.addEventListener("click", async () => {

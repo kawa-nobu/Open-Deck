@@ -191,7 +191,7 @@
         @media (prefers-color-scheme: dark) {
             body {
                 background: initial;
-                color: initial;
+                color: CanvasText;
             }
 
             .session_list .session_item {
@@ -256,12 +256,44 @@
     <div class="settings_area">
         <section class="setting_list">
             <header>
+                <h3>外観</h3>
+            </header>
+            <ul class="box session_list">
+                <li class="session_item">
+                    <div>
+                        <label data-i18n="ui_opd_old_client_tl_visible_post_panel_label" for="opd_old_client_tl_visible_post_panel">タイムラインカラムのトップ非表示時にツイートフォームを表示(次回起動時 / 旧クライアントのみ)</label>
+                        <input id="opd_old_client_tl_visible_post_panel" type="checkbox">
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <section class="setting_list">
+            <header>
                 <h3 data-i18n="ui_privacy_title">プライバシー</h3>
             </header>
             <ul class="box session_list">
                 <li class="session_item">
                     <div><label data-i18n="ui_is_remove_share_tracker_label" for="is_remove_share_tracker">「リンクをコピー」した際のトラッキングパラメータを削除する(次回起動時有効)</label>
                         <input id="is_remove_share_tracker" type="checkbox">
+                    </div>
+                </li>
+            </ul>
+        </section>
+        <section class="setting_list">
+            <header>
+                <h3 data-i18n="ui_new_client_title">Twitter新クライアント対応</h3>
+            </header>
+            <ul class="box session_list">
+                <li class="session_item">
+                    <div>
+                        <label for="opd_new_client_disable_mobile_ui" data-i18n="ui_new_client_disable_mobile_ui">モバイルUIを無効化して、以前のような使い勝手にする(次回起動時)</label>
+                        <input id="opd_new_client_disable_mobile_ui" type="checkbox">
+                    </div>
+                </li>
+                <li class="session_item">
+                    <div>
+                        <label for="opd_new_client_visible_tl_post_panel" data-i18n="ui_new_client_visible_tl_post_panel">タイムラインで投稿欄を表示する(次回起動時)</label>
+                        <input id="opd_new_client_visible_tl_post_panel" type="checkbox">
                     </div>
                 </li>
             </ul>
